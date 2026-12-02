@@ -13,6 +13,8 @@ export const segurancaController = {
 
       const usuario = await segurancaUseCases.autenticaUsuarioDB({ email, senha });
 
+      // guarda o resultado gerado pela função uma sttring longa que logo em seguida é devolvida ao front
+      // jwt é a biblioteca que cria e assijna o token
       const token = jwt.sign({ usuario }, process.env.SECRET, {
         expiresIn: 1800 // Expira em 30 min (1800 seg)
       });
@@ -90,6 +92,7 @@ export const segurancaController = {
 };
 
 // Middleware q verifica se o token JWT é válido
+// 
 export function verificaJWT(req, res, next) {
   const token = req.headers['authorization'];
   if (!token) {
@@ -102,6 +105,7 @@ export function verificaJWT(req, res, next) {
     }
     req.usuario = decoded.usuario;
     next();
+    // deu tudo certo então autoriza pro próximo passo
   });
 }
 

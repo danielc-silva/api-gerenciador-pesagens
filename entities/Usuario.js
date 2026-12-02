@@ -6,3 +6,5 @@ export class Usuario {
     this.nome = nome;
   }
 }
+
+// a senha fica fora da classe para garantir que ela nunca seja colocada dentro do token jwt
